@@ -81,13 +81,13 @@ If keeping recordings for use inside a VDR environment, you need VDR 2.2x instal
 
 -   NCFTP client if you want to upload files after conversion
 
-See the [source:Readme.txt](https://github.com/vdr-projects/vdr-convert/blob/master/Readme.txt) for details of how to build and install the software components from [the repository](https://github.com/vdr-projects/vdr-convert)
+See the [source:README.md](https://github.com/vdr-projects/vdr-convert/blob/master/README.md) for details of how to build and install the software components from [the repository](https://github.com/vdr-projects/vdr-convert)
 
 ### Patching
 
--   You should consider patching ffmpeg per [source:Readme.txt](https://github.com/vdr-projects/vdr-convert/blob/master/Readme.txt), because stock ffmpeg is intolerant of subtitles streams with _any_ DTS timestamp errors. If you have _broken_ recordings - e.g where there was reception interference during recording, or DTS timestamp errors, stock ffmpeg will exit. It should be noted that some second tier broadcasters regularly transmit programmes with DTS problems, probably caused by inserting commercials, so depending on your recordings, patching may be essential. [source:FFMPEG patches](https://github.com/vdr-projects/vdr-convert/tree/master/FFMPEG%20patches)
+-   You should consider patching ffmpeg per [source:README.md](https://github.com/vdr-projects/vdr-convert/blob/master/README.md), because stock ffmpeg is intolerant of subtitles streams with _any_ DTS timestamp errors. If you have _broken_ recordings - e.g where there was reception interference during recording, or DTS timestamp errors, stock ffmpeg will exit. It should be noted that some second tier broadcasters regularly transmit programmes with DTS problems, probably caused by inserting commercials, so depending on your recordings, patching may be essential. [source:FFMPEG patches](https://github.com/vdr-projects/vdr-convert/tree/master/FFMPEG%20patches)
 -   VDR benefits from a couple of minor patches ([source:VDR patches](https://github.com/vdr-projects/vdr-convert/tree/master/VDR%20patches)) a) to suppress warnings when reindexing, and, at the time of writing, b) to allow re-indexing of audio-only recordings
--   See the [source:Readme.txt](https://github.com/vdr-projects/vdr-convert/blob/master/Readme.txt) for full details
+-   See the [source:README.md](https://github.com/vdr-projects/vdr-convert/blob/master/README.md) for full details
 
 ### Issues / testing
 
