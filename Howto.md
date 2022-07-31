@@ -8,12 +8,12 @@ Recordings are automatically converted in "keep" mode when the recording ends, i
 
 ## To use as a batch (batch<span>.</span>sh)
 
-Create a **todo.txt** file as follows at whatever level you like in your VDR recording file hierarchy.  
+Create a **todo.txt** file as follows at whatever level you like in your VDR recording file hierarchy.
 
     find ./ -type d | grep -i '.rec$' |sort > ./todo.txt
 
-Edit the resulting file to suit, and then run it as a batch in the directory containing the todo.txt.  
-**nohup** allows the process to continue when you logout.  
+Edit the resulting file to suit, and then run it as a batch in the directory containing the todo.txt.
+**nohup** allows the process to continue when you logout.
 
     nohup batch.sh -k -d &
 
@@ -21,22 +21,22 @@ Edit the resulting file to suit, and then run it as a batch in the directory con
 
 A normal conversion for use on a portable player in Matroska format
 
-    vdr-convert -f mkv -i "recording.rec" 
+    vdr-convert -f mkv -i "recording.rec"
 
-  
+
 **Example of output:** More or Less-EP-EP013183250028-2016-07-29-Fri_16-30-AUDIO.mkv
 
 In this example, a radio recording is converted to mp3. vdr-convert forces the use of the libmp3lame codec if mp3 format is selected
 
-    vdr-convert -f mp3 -i "recording.rec" 
+    vdr-convert -f mp3 -i "recording.rec"
 
 ### Podcast mode
 
 Here a radio recording is converted to a tagged, high quality, highly compressed HE-AAC v2 audio podcast, with original files deleted after successful conversion. The file is put in a subdirectory using the recording title below
 
-    vdr-convert -d --podcast /mnt/lvm/Radio -i "recording.rec" 
+    vdr-convert -d --podcast /mnt/lvm/Radio -i "recording.rec"
 
-  
+
 **Example of output:** /mnt/lvm/Radio/More or Less/More or Less-EP-EP013183250031-2018-08-31-Fri_16-30.m4a
 
 See **[Podcast-mode](Podcast-mode)** for more description
@@ -45,7 +45,7 @@ A full description of **[Options](Options)** is provided.
 
 ## Logging
 
-The script provides summary information to your syslog (example below), and detailed ffmpeg output to /var/log/vdr-convert  
+The script provides summary information to your syslog (example below), and detailed ffmpeg output to /var/log/vdr-convert
 
 ```
 Aug 22 09:05:49 ha-server vdr-convert: Processing recording "./From_Dusk_till_Dawn/2009-01-06.23.40.50.99.rec", (files=2) keep=1, delete=1, combine=1, subs=1, extras=-tune film
@@ -60,16 +60,16 @@ Aug 22 10:22:52 ha-server vdr-convert: Created/replaced .ts and indexed From Dus
 
 Batch process files with similar requirements. The --extras (-e) option allows you to pass a set of arbitrary parameters to ffmpeg / codec libraries to optimise certain conversion types.
 
-For example if you have a batch of films, you may want to use the -e "-tune film" flag to use "film" tuning with x264. An example command might be:  
+For example if you have a batch of films, you may want to use the -e "-tune film" flag to use "film" tuning with x264. An example command might be:
 
     nohup batch.sh -k -d -e "-tune film" &
 
-  
+
 As an example of the use of multiple parameters, the author once used "-tune film -aspect 16:9" where the broadcaster had transmitted the first part of the film incorrectly squashed to 4:3 format - when corrected the elongated logo proved the error!
 
 Default settings are quite conservative, aiming for quality over size reduction, results are indistinguishable in terms of quality - at least to the author's eyes and ears. If you want to save more space, test by increasing the -q value until you notice a drop in quality, note that the default value for keeping is significantly better than ffmpeg default of 23 (which is the value used in single-use mode)
 
-    vdr-convert -k -q 23 -i "recording.rec" 
+    vdr-convert -k -q 23 -i "recording.rec"
 
 ### Deinterlacing
 
@@ -102,7 +102,7 @@ Note that VDR1.x conversions are **disk intensive** when they start. Several cop
 
 If you just want to recover subtitles and/or AC3 audio and/or move to the current VDR2.x directory structure with .ts files that can also be played on a wide range of players, Kodi, MPC-HC, Mplayer and VLC etc, you can use this command which will take only a minute or two to convert each recording. It (losslessly) copies the MPEG2 video and audio streams and muxes in the recovered DVB subtitles and AC3 audio if available. In this case the recording will be about **3% larger** than the original due to mpegts container overhead.
 
-    vdr-convert -c -k -m -d -i "recording.rec" 
+    vdr-convert -c -k -m -d -i "recording.rec"
 
 ### Troublesome recordings
 
@@ -114,27 +114,27 @@ Subtitles can cause problems for ffmpeg, often seen as early exit and shortened 
 
 1.  Use **-m** option to copy MPEG2 streams, but still extract subtitles (and AC3/DTS if present), with the ~3% size penalty - this usually works unless the problems are severe. A useful trick, especially if scaling/fading/cutting the recording, is to convert the recording temporarily using the method described above, which is very quick, then do any further transcoding with other options as required afterwards. ffmpeg is usually significantly better behaved this way.
 2.  Use the **-n** option and do not attempt to transcode subtitles at all.
-3.  Finally it is _usually_ possible to manually recover and recombine subs from a broken recording, the conversion order is different for VDR1 and 2, as follows...  
-    **VDR1**  
-    First, transcode using the **-c** and **-n** options (do not use **-d** option), which almost always works OK, leaving you with 00001.ts containing just complete transcoded AV streams. Then use the **-j** option to create just a **subs.ts** in the temp directory below the recording.  
-    **VDR2**  
-    First, use the **-j** option to quickly create just a **subs.ts** in the recording directory. Then transcode using the **-c** and **-n** options (no **-d** option), which almost always works OK, leaving you with 00001.ts containing just complete transcoded AV streams.  
-    **VDR1 and VDR2**  
-    Now manually combine the AV file **00001.ts** and **subs.ts** (quick), keeping originals, **remember to use your patched ffmpeg**, otherwise it's likely to fail again:  
-    
+3.  Finally it is _usually_ possible to manually recover and recombine subs from a broken recording, the conversion order is different for VDR1 and 2, as follows...
+    **VDR1**
+    First, transcode using the **-c** and **-n** options (do not use **-d** option), which almost always works OK, leaving you with 00001.ts containing just complete transcoded AV streams. Then use the **-j** option to create just a **subs.ts** in the temp directory below the recording.
+    **VDR2**
+    First, use the **-j** option to quickly create just a **subs.ts** in the recording directory. Then transcode using the **-c** and **-n** options (no **-d** option), which almost always works OK, leaving you with 00001.ts containing just complete transcoded AV streams.
+    **VDR1 and VDR2**
+    Now manually combine the AV file **00001.ts** and **subs.ts** (quick), keeping originals, **remember to use your patched ffmpeg**, otherwise it's likely to fail again:
+
     ```
     /path-to-your-ffmpeg -y -probesize 250M -analyzeduration 600M -copytb 1 -i 00001.ts -i subs.ts -c:s copy -c:v copy -c:a copy -map 0 -map 1 temp.ts
     ```
-    
-      
+
+
     Watch **temp.ts** (MPC-HC or SMPlayer with mpv engine recommended), subs timing is likely to be way out of sync with the audio/video, several seconds to several minutes, so manually time the difference between subs and audio/video (e.g. xx seconds). Apply this time difference in a quick remux:
 
     ```
     /path-to-your-ffmpeg -y -probesize 250M -analyzeduration 600M -copytb 1 -i 00001.ts -itsoffset 00:00:xx -i subs.ts -c:s copy -c:v copy -c:a copy -map 0 -map 1 temp.ts
     ```
-    
-      
-    Re-check **temp.ts** for subs sync, replace as **00001.ts** when correct.  
+
+
+    Re-check **temp.ts** for subs sync, replace as **00001.ts** when correct.
     The author has successfully used this method on a handful of files which failed during normal conversion.
 
 #### Other issues
@@ -145,4 +145,4 @@ If a recording fails, you should first view the output file using one of the lis
 
 Very occasionally the transcoded recording can be larger than the original - this is notified as a fail, and originals retained. Extremely grainy films or film-based programmes can suffer this problem. In this case you can increase the compression with the -q option, revert to the original, or if VDR1.x recording, perhaps best to use the -m option to recover the subtitles but retain the original MPEG2 A/V streams.
 
-ffmpeg has bugs! The author has logged several, [https://trac.ffmpeg.org/ticket/5617](https://trac.ffmpeg.org/ticket/5617) and [https://trac.ffmpeg.org/ticket/5796](https://trac.ffmpeg.org/ticket/5796) are most relevant at the time of writing. A very small percentage (<0.5%) of tested recordings simply can't be converted with subs. The ffmpeg patch in this project relates to #5617 and helps with poor recordings
+ffmpeg has bugs! The author has logged several, [https://trac.ffmpeg.org/ticket/5617](https://trac.ffmpeg.org/ticket/5617) and [https://trac.ffmpeg.org/ticket/5796](https://trac.ffmpeg.org/ticket/5796) are most relevant at the time of writing. A very small percentage (<0.5%) of tested recordings simply can't be converted with subs. The ffmpeg patch in this project relates to #5617 and helps with poor recordings.

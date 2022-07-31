@@ -22,7 +22,7 @@ Concatenate input files (.ts or .vdr) -> recording.orig*
 
 ```
 00001.ts ---(ffmpeg compress) ---> intermediate-file-1.ts (H264/H265/AAC/MP2/subs)
-00002.ts ---(ffmpeg compress) ---> intermediate-file-2.ts 
+00002.ts ---(ffmpeg compress) ---> intermediate-file-2.ts
 ...
 ```
 
